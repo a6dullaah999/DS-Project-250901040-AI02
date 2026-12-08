@@ -1,0 +1,33 @@
+import random
+
+# Base names: first names and surnames common in Pakistan
+FIRST_NAMES = [
+    "muhammad", "ahmed", "ali", "hassan", "hussain", "usman", "bilal",
+    "hamza", "zain", "omar", "fatima", "ayesha", "zainab", "maryam",
+    "khadija", "sana", "hira", "noor", "saad", "faisal", "imran",
+    "kamran", "tariq", "shahid", "naveed", "rizwan", "asad", "danish",
+]
+LAST_NAMES = [
+    "khan", "malik", "sheikh", "butt", "chaudhry", "qureshi", "siddiqui",
+    "ansari", "raza", "hashmi", "mirza", "abbasi", "awan", "baig",
+]
+
+# Each rule: (find, [possible replacements])
+RULES = [
+    ("a", ["u", "o"]),
+    ("u", ["o", "a"]),
+    ("o", ["u"]),
+    ("h", [""]),
+    ("ee", ["i"]),
+    ("z", ["j", "s"]),
+    ("q", ["k"]),
+    ("w", ["v"]),
+]
+
+def mutate(name, rng):
+    """Apply 0-2 random spelling mutations to a name."""
+    for _ in range(rng.randint(0, 2)):
+        find, options = rng.choice(RULES)
+        if find in name:
+            name = name.replace(find, rng.choice(options), 1)
+    return name
