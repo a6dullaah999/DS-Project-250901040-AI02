@@ -31,3 +31,24 @@ def mutate(name, rng):
         if find in name:
             name = name.replace(find, rng.choice(options), 1)
     return name
+
+
+def make_record(rng):
+    """Build one full name: a mutated first name plus a mutated surname."""
+    first = mutate(rng.choice(FIRST_NAMES), rng)
+    last = mutate(rng.choice(LAST_NAMES), rng)
+    return first + " " + last
+
+
+def generate(n, seed, path):
+    """Write n records to a file, one per line. Same seed gives same file."""
+    rng = random.Random(seed)
+    with open(path, "w") as f:
+        for _ in range(n):
+            f.write(make_record(rng) + "\n")
+
+
+if __name__ == "__main__":
+    for n in (10000, 25000, 50000, 100000):
+        generate(n, 42, "data/names_" + str(n) + ".txt")
+        print("wrote data/names_" + str(n) + ".txt")
