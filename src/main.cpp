@@ -1,10 +1,22 @@
 #include <iostream>
-#include "phonetic.h"
+#include <fstream>
+#include <string>
+#include "bst.h"
+#include "linked_list.h"
 
 int main() {
-    std::cout << phoneticKey("muhammad khan") << " (expect md kn)\n";
-    std::cout << phoneticKey("mohammad khan") << " (expect md kn)\n";
-    std::cout << phoneticKey("muhammed kan") << " (expect md kn)\n";
-    std::cout << phoneticKey("zafar") << " vs " << phoneticKey("jafar") << " (differ: a known miss)\n";
+    BST tree;
+    LinkedList list;
+    std::ifstream in("data/names_10000.txt");
+    std::string line;
+    while (std::getline(in, line)) {
+        if (!line.empty()) { tree.insert(line); list.insert(line); }
+    }
+    std::cout << "loaded " << tree.size() << ", BST height " << tree.height() << "\n";
+
+    DynArray<std::string> a, b;
+    tree.search("muhammad khan", 1, a);
+    list.search("muhammad khan", 1, b);
+    std::cout << "BST matches: " << a.size() << ", list matches: " << b.size() << "\n";
     return 0;
 }
