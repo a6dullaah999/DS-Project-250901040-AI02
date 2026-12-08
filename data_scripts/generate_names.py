@@ -6,10 +6,30 @@ FIRST_NAMES = [
     "hamza", "zain", "omar", "fatima", "ayesha", "zainab", "maryam",
     "khadija", "sana", "hira", "noor", "saad", "faisal", "imran",
     "kamran", "tariq", "shahid", "naveed", "rizwan", "asad", "danish",
+    "adnan", "arslan", "awais", "azhar", "babar", "fahad", "farhan",
+    "haider", "hammad", "ibrahim", "irfan", "junaid", "kashif", "khalid",
+    "mansoor", "moin", "nadeem", "nasir", "osama", "qasim", "raheel",
+    "rashid", "sajid", "salman", "shahzad", "shoaib", "sohail", "talha",
+    "umair", "waqar", "waseem", "yasir", "yousaf", "zahid", "zubair",
+    "aamir", "abdullah", "adeel", "ahsan", "akram", "amir", "anwar",
+    "arif", "atif", "ayaz", "basit", "daniyal", "ehsan", "fawad",
+    "ghulam", "haroon", "hashim", "jamil", "javed", "kabir", "mubashir",
+    "mustafa", "nauman", "rafay", "saleem", "shakeel", "sultan",
+    "taimoor", "wahab", "zeeshan", "aaliya", "amna", "anum", "areeba",
+    "bushra", "farah", "fiza", "hina", "iqra", "laiba", "mahnoor",
+    "mehwish", "nimra", "rabia", "rukhsar", "saba", "samina", "sidra",
+    "tahira", "uzma", "zara",
 ]
 LAST_NAMES = [
     "khan", "malik", "sheikh", "butt", "chaudhry", "qureshi", "siddiqui",
     "ansari", "raza", "hashmi", "mirza", "abbasi", "awan", "baig",
+    "bhatti", "cheema", "gill", "gondal", "jatt", "kayani", "lodhi",
+    "niazi", "rajput", "rana", "sandhu", "tarar", "virk", "warraich",
+    "zaidi", "naqvi", "rizvi", "bukhari", "gilani", "shah", "syed",
+    "durrani", "yousafzai", "afridi", "bangash", "khattak", "mughal",
+    "pasha", "dar", "lone", "mir", "memon", "soomro", "bhutto",
+    "chishti", "farooqi", "usmani", "alvi", "iqbal", "akhtar",
+    "mehmood", "sabir", "toor", "janjua", "satti",
 ]
 
 # Each rule: (find, [possible replacements])
