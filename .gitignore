@@ -1,0 +1,13 @@
+# compiled binaries
+*.exe
+*.o
+*.out
+build/
+
+# large datasets (keep generator scripts and small samples)
+data/*.txt
+!data/sample_names.txt
+
+# misc
+.vscode/
+__pycache__/
