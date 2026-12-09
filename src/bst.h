@@ -5,6 +5,7 @@
 #include "dyn_array.h"
 #include "levenshtein.h"
 #include "phonetic.h"
+#include "mem_track.h"
 
 // Unbalanced binary search tree keyed by phonetic code.
 // Each node keeps a bucket of names that share the key.
@@ -32,6 +33,7 @@ class BST {
                 cur = l;
             } else {
                 Node* r = cur->right;
+                memSub(sizeof(Node) + strExtra(cur->key));
                 delete cur;
                 cur = r;
             }
@@ -51,6 +53,7 @@ public:
         count_++;
         if (root_ == nullptr) {
             root_ = new Node(key);
+            memAdd(sizeof(Node) + strExtra(key));
             root_->bucket.push_back(name);
             return;
         }
@@ -63,6 +66,7 @@ public:
             Node*& next = (key < cur->key) ? cur->left : cur->right;
             if (next == nullptr) {
                 next = new Node(key);
+                memAdd(sizeof(Node) + strExtra(key));
                 next->bucket.push_back(name);
                 return;
             }
