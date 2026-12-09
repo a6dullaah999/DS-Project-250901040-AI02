@@ -4,6 +4,7 @@
 #include <string>
 #include "dyn_array.h"
 #include "levenshtein.h"
+#include "mem_track.h"
 
 // Singly linked list of names. Baseline and ground truth.
 class LinkedList {
@@ -22,6 +23,7 @@ public:
     ~LinkedList() {
         while (head_ != nullptr) {
             Node* nxt = head_->next;
+            memSub(sizeof(Node) + strExtra(head_->name));
             delete head_;
             head_ = nxt;
         }
@@ -33,6 +35,7 @@ public:
     // Insert at head: O(1).
     void insert(const std::string& name) {
         head_ = new Node(name, head_);
+        memAdd(sizeof(Node) + strExtra(name));
         count_++;
     }
 

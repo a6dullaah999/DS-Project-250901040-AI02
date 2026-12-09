@@ -5,6 +5,7 @@
 #include "dyn_array.h"
 #include "levenshtein.h"
 #include "phonetic.h"
+#include "mem_track.h"
 
 // Self-balancing AVL tree keyed by phonetic code.
 // Same bucket idea as the BST; adds height tracking and rotations.
@@ -27,11 +28,8 @@ class AVL {
     static void update(Node* n) { n->height = 1 + maxi(h(n->left), h(n->right)); }
     static int balance(Node* n) { return n ? h(n->left) - h(n->right) : 0; }
 
-    //      y              x
-    //     / \            /  
-    //    x   C   --->   A   y
-    //   / \                /  
-    //  A   B              B   C
+    // Right rotation: y's left child x becomes the subtree root.
+    // x's right subtree B becomes y's left subtree.
     static Node* rotateRight(Node* y) {
         Node* x = y->left;
         y->left = x->right;
@@ -41,11 +39,8 @@ class AVL {
         return x;  // new root of this subtree
     }
 
-    //    x                  y
-    //   / \                /  
-    //  A   y      --->    x   C
-    //     / \            /  
-    //    B   C          A   B
+    // Left rotation: x's right child y becomes the subtree root.
+    // y's left subtree B becomes x's right subtree.
     static Node* rotateLeft(Node* x) {
         Node* y = x->right;
         x->right = y->left;
@@ -75,6 +70,7 @@ class AVL {
     static Node* insertNode(Node* n, const std::string& key, const std::string& name) {
         if (n == nullptr) {
             Node* fresh = new Node(key);
+            memAdd(sizeof(Node) + strExtra(key));
             fresh->bucket.push_back(name);
             return fresh;
         }
@@ -91,6 +87,7 @@ class AVL {
         if (n == nullptr) return;
         destroy(n->left);
         destroy(n->right);
+        memSub(sizeof(Node) + strExtra(n->key));
         delete n;
     }
 

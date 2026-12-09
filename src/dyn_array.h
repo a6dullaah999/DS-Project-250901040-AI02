@@ -2,6 +2,7 @@
 #define DYN_ARRAY_H
 
 #include <cstddef>
+#include "mem_track.h"
 
 // Our own growable array. Replaces std::vector.
 // Idea: keep a raw array; when it is full, allocate one twice as big,
@@ -14,7 +15,9 @@ class DynArray {
 
     void grow(size_t newCap) {
         T* fresh = new T[newCap];
+        memAdd(newCap * sizeof(T));
         for (size_t i = 0; i < size_; i++) fresh[i] = data_[i];
+        memSub(cap_ * sizeof(T));
         delete[] data_;
         data_ = fresh;
         cap_ = newCap;
@@ -24,10 +27,14 @@ public:
     DynArray() : data_(nullptr), size_(0), cap_(0) {}
 
     DynArray(size_t n, const T& fill) : data_(new T[n]), size_(n), cap_(n) {
+        memAdd(n * sizeof(T));
         for (size_t i = 0; i < n; i++) data_[i] = fill;
     }
 
-    ~DynArray() { delete[] data_; }
+    ~DynArray() {
+        memSub(cap_ * sizeof(T));
+        delete[] data_;
+    }
 
     // Copying is disabled so two arrays never free the same memory.
     DynArray(const DynArray&) = delete;
